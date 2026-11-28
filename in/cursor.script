@@ -328,6 +328,7 @@ function on_message(self, message_id, message, sender)
 				if not self.state.dragging or (self.state.dragging and message.other_id ~= self.state.pressed_id) then
 					self.collision_id = message.other_id
 					self.collision_group = message.other_group
+					self.payload = message.payload
 				end
 			end
 		end
