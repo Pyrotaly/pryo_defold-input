@@ -107,7 +107,7 @@ function init(self)
 	end
 
 	self.mobile = is_mobile()
-
+	self.payload = nil
 	reset_state(self)
 end
 
@@ -129,6 +129,7 @@ local message = {}
 local function trigger_event(self, game_object_id, game_object_group, action, message_id)
 	message.id = game_object_id
 	message.group = game_object_group
+	message.payload = self.payload
 	for k,v in pairs(action) do
 		message[k] = v
 	end
