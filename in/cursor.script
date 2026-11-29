@@ -99,6 +99,8 @@ local function reset_state(self)
 		dragging = false,
 		over_id = nil,
 	}
+
+	self.payload = nil
 end
 
 function init(self)
@@ -165,6 +167,7 @@ function update(self, dt)
 		self.skip_frame = false
 		self.collision_id = nil
 		self.collision_group = nil
+		self.payload = nil
 		return
 	end
 
@@ -318,6 +321,7 @@ function update(self, dt)
 	self.collision_group = nil
 	self.pressed = false
 	self.released = false
+	self.payload = nil
 end
 
 function on_message(self, message_id, message, sender)
