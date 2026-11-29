@@ -13,6 +13,7 @@ go.property("acquire_input_focus", false)
 go.property("notify_own_gameobject", true)
 go.property("screen_to_world", true)
 
+local PAYLOAD_PASS = hash("PAYLOAD_PASS")
 local COLLISION_RESPONSE = hash("collision_response")
 local INPUT = hash("input")
 local EMPTY_FILTER = hash("")
@@ -329,7 +330,6 @@ function on_message(self, message_id, message, sender)
 				if not self.state.dragging or (self.state.dragging and message.other_id ~= self.state.pressed_id) then
 					self.collision_id = message.other_id
 					self.collision_group = message.other_group
-					self.payload = message.payload
 				end
 			end
 		end
@@ -339,6 +339,8 @@ function on_message(self, message_id, message, sender)
 		reset_state(self)
 	elseif message_id == INPUT then
 		handle_input(self, message.action_id, message.action)
+	elseif message_id == PAYLOAD_PASS then
+		self.payload = message.payload
 	end
 end
 
